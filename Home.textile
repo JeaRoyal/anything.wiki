@@ -1,0 +1,35 @@
+<pre><code>function fn() {
+    let promises = [];
+    for (let i = 0; i < 4; i++) {
+        promises.push(
+            fetch(*************).then(response =>response.json()).then(json=>console.log(json))
+        );
+    }
+    Promise.all(promises).catch(error=>{
+        console.log(error)
+    }
+    );
+}
+
+var i = 0;
+var i2;
+const van= 333;
+const t=1000/van*4;
+var intervalID = setInterval(function() {
+    const now = new Date(); console.log(now);
+    const seconds = now.getSeconds();
+    const minutes = now.getMinutes();
+    const hours = now.getHours();
+    if ((hours === 9 || hours === 14) && minutes === 59 && seconds === 59) {
+        clearInterval(intervalID);
+        i2 = setInterval(function() {
+            i++;
+            fn();
+            var now1 = new Date(); console.log(now1);
+            if (i > t) {
+                clearInterval(i2);
+            }
+        }, van)
+    }
+}, 10);
+</code></pre>
